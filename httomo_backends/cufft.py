@@ -16,7 +16,7 @@ _linux_version_list = [
     5,
     4,
 ]
-_libcufft_libname_list = ["libcufft.so"] + [
+_libcufft_libname_list = ["libhipfft.so"] + [
     "libcufft.so.%s" % v for v in _linux_version_list
 ]
 
@@ -111,8 +111,8 @@ def cufftCheckStatus(status: int):
             raise e
 
 
-_libcufft.cufftEstimate1d.restype = int
-_libcufft.cufftEstimate1d.argtypes = [
+_libcufft.hipfftEstimate1d.restype = int
+_libcufft.hipfftEstimate1d.argtypes = [
     ctypes.c_int,
     ctypes.c_int,
     ctypes.c_int,
@@ -126,19 +126,19 @@ def cufft_estimate_1d(nx: int, fft_type: CufftType, batch: int = 1):
 
     References
     ----------
-    `cufftEstimate1d <http://docs.nvidia.com/cuda/cufft/#function-cufftestimate1d>`_
+    `hipfftEstimate1d <http://docs.nvidia.com/cuda/cufft/#function-hipfftEstimate1d>`_
     """
     worksize = _types.worksize()
     assert _libcufft is not None
-    status = _libcufft.cufftEstimate1d(
+    status = _libcufft.hipfftEstimate1d(
         nx, fft_type.value, batch, ctypes.byref(worksize)
     )
     cufftCheckStatus(status)
     return worksize.value
 
 
-_libcufft.cufftEstimate2d.restype = int
-_libcufft.cufftEstimate2d.argtypes = [
+_libcufft.hipfftEstimate2d.restype = int
+_libcufft.hipfftEstimate2d.argtypes = [
     ctypes.c_int,
     ctypes.c_int,
     ctypes.c_int,
@@ -152,10 +152,10 @@ def cufft_estimate_2d(nx: int, ny: int, fft_type: CufftType):
 
     References
     ----------
-    `cufftEstimate2d <http://docs.nvidia.com/cuda/cufft/#function-cufftestimate2d>`_
+    `hipfftEstimate2d <http://docs.nvidia.com/cuda/cufft/#function-hipfftEstimate2d>`_
     """
     worksize = _types.worksize()
     assert _libcufft is not None
-    status = _libcufft.cufftEstimate2d(nx, ny, fft_type.value, ctypes.byref(worksize))
+    status = _libcufft.hipfftEstimate2d(nx, ny, fft_type.value, ctypes.byref(worksize))
     cufftCheckStatus(status)
     return worksize.value
